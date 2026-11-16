@@ -1,0 +1,25 @@
+# Local databases and personal data
+*.db
+*.sqlite
+*.sqlite3
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Java / Maven outputs
+target/
+*.class
+*.jar
+compiled-reference/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

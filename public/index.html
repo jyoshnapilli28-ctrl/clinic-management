@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Appointment Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- LOGIN SCREEN -->
+    <div id="login-view" class="view auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="clinic-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M2 12h20" stroke-linecap="round"/>
+              <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor"/>
+            </svg>
+          </div>
+          <h1>Clinic Appointment Manager</h1>
+          <p class="subtitle">Sign in to manage appointments, patients, and clinic reports</p>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" placeholder="Enter username" required autofocus autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- MAIN APP SCREEN -->
+    <div id="main-view" class="view hidden">
+      <!-- HEADER / NAV -->
+      <header class="app-header">
+        <div class="header-brand">
+          <div class="clinic-icon-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M2 12h20" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="brand-title">Clinic Manager</span>
+        </div>
+
+        <nav class="nav-tabs">
+          <button class="nav-tab active" data-tab="appointments">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Appointments
+          </button>
+          <button class="nav-tab" data-tab="patients">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Patients
+          </button>
+          <button class="nav-tab" id="dashboard-tab" data-tab="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            Dashboard
+          </button>
+        </nav>
+
+        <div class="user-meta">
+          <span class="user-badge" id="user-badge"></span>
+          <button class="btn btn-sm btn-ghost" id="logout-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT PANES -->
+      <main class="app-content">
+        <!-- APPOINTMENTS TAB -->
+        <section id="pane-appointments" class="tab-pane active">
+          <!-- Filter bar -->
+          <div class="card toolbar-card">
+            <div class="toolbar">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search patient or doctor name...">
+              </div>
+              <div class="filter-group">
+                <label for="status-filter">Status:</label>
+                <select id="status-filter">
+                  <option value="ALL">All Statuses</option>
+                  <option value="SCHEDULED">SCHEDULED</option>
+                  <option value="COMPLETED">COMPLETED</option>
+                  <option value="CANCELLED">CANCELLED</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appointments Table -->
+          <div class="card table-card">
+            <div class="table-container">
+              <table id="appts-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Fee</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="appts-tbody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Book Appointment Form -->
+          <div class="card form-card">
+            <div class="card-title">Book New Appointment</div>
+            <form id="book-form" class="form-grid">
+              <div class="form-group">
+                <label for="book-patient">Patient</label>
+                <select id="book-patient" required>
+                  <option value="">Select Patient</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="book-doctor">Doctor</label>
+                <select id="book-doctor" required>
+                  <option value="">Select Doctor</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="book-date">Date</label>
+                <input type="date" id="book-date" required>
+              </div>
+              <div class="form-group">
+                <label for="book-time">Time (HH:mm)</label>
+                <input type="time" id="book-time" required>
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <label for="book-reason">Reason</label>
+                <input type="text" id="book-reason" placeholder="e.g. Fever, Follow-up, Consultation">
+              </div>
+              <div class="form-group form-actions" style="grid-column: span 2;">
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PATIENTS TAB -->
+        <section id="pane-patients" class="tab-pane">
+          <!-- Add Patient Form -->
+          <div class="card form-card">
+            <div class="card-title">Add New Patient</div>
+            <form id="add-patient-form" class="form-grid-patients">
+              <div class="form-group">
+                <label for="patient-name">Full Name</label>
+                <input type="text" id="patient-name" placeholder="Patient Name" required>
+              </div>
+              <div class="form-group">
+                <label for="patient-age">Age</label>
+                <input type="number" id="patient-age" placeholder="Age" min="0" max="150" required>
+              </div>
+              <div class="form-group">
+                <label for="patient-gender">Gender</label>
+                <select id="patient-gender" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="patient-phone">Phone (10 digits)</label>
+                <input type="tel" id="patient-phone" placeholder="9876543210" pattern="[0-9]{10}" required>
+              </div>
+              <div class="form-group form-actions">
+                <button type="submit" class="btn btn-primary">Add Patient</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Patients Table -->
+          <div class="card table-card">
+            <div class="table-container">
+              <table id="patients-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                  </tr>
+                </thead>
+                <tbody id="patients-tbody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD TAB (ADMIN ONLY) -->
+        <section id="pane-dashboard" class="tab-pane">
+          <!-- Metric KPI Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon icon-blue">📋</div>
+              <div class="stat-info">
+                <div class="stat-label">Total Appointments</div>
+                <div class="stat-value" id="stat-total">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-amber">⏳</div>
+              <div class="stat-info">
+                <div class="stat-label">Scheduled</div>
+                <div class="stat-value" id="stat-scheduled">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-green">✅</div>
+              <div class="stat-info">
+                <div class="stat-label">Completed</div>
+                <div class="stat-value" id="stat-completed">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon icon-red">❌</div>
+              <div class="stat-info">
+                <div class="stat-label">Cancelled</div>
+                <div class="stat-value" id="stat-cancelled">0</div>
+              </div>
+            </div>
+            <div class="stat-card stat-card-highlight">
+              <div class="stat-icon icon-purple">💰</div>
+              <div class="stat-info">
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value" id="stat-revenue">Rs. 0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Doctor Workload Chart -->
+          <div class="card chart-card">
+            <div class="card-title">Appointments per Doctor</div>
+            <div id="doctor-bars" class="bars-container">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "clinic-appointment-manager",
+  "version": "1.0.0",
+  "description": "Clinic appointment management web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": ["clinic", "appointment-manager"],
+  "license": "ISC"
+}
